@@ -72,6 +72,9 @@ fun DashboardScreen(onCapture: () -> Unit, onOpen: (Long) -> Unit, onSettings: (
     var confirmDone by remember { mutableStateOf<TaskEntity?>(null) }
     var showFilters by remember { mutableStateOf(false) }
     val status = LocalStatusColors.current
+    // Read theme colours here: the LazyColumn builder below is not a @Composable context.
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val outlineColor = MaterialTheme.colorScheme.outline
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -141,9 +144,9 @@ fun DashboardScreen(onCapture: () -> Unit, onOpen: (Long) -> Unit, onSettings: (
 
                 section("Urgent", state.urgent, status.urgent, state, zone, onOpen, { confirmDone = it }, vm)
                 section("Overdue", state.overdue, status.urgent, state, zone, onOpen, { confirmDone = it }, vm)
-                section("Upcoming", state.upcoming, MaterialTheme.colorScheme.primary, state, zone, onOpen, { confirmDone = it }, vm)
+                section("Upcoming", state.upcoming, primaryColor, state, zone, onOpen, { confirmDone = it }, vm)
                 section("Completed", state.completed, status.done, state, zone, onOpen, { confirmDone = it }, vm)
-                section("Archived", state.archived, MaterialTheme.colorScheme.outline, state, zone, onOpen, { confirmDone = it }, vm)
+                section("Archived", state.archived, outlineColor, state, zone, onOpen, { confirmDone = it }, vm)
             }
         }
     }
